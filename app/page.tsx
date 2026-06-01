@@ -3,10 +3,25 @@
 import { useEffect, useRef, useState } from "react";
 import { TABS, TabId } from "@/lib/tabs";
 
+interface ImageAttachment {
+  /** base64 puro (sem prefixo) — enviado para a API */
+  data: string;
+  /** ex: image/png */
+  mimeType: string;
+  /** data URL completa, usada apenas para preview no front */
+  preview: string;
+  /** nome do arquivo, para mostrar */
+  name: string;
+}
+
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
+  attachments?: ImageAttachment[];
 }
+
+const ALLOWED_MIME = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+const MAX_FILE_SIZE = 8 * 1024 * 1024; // 8 MB por imagem
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<TabId>("rotas");
@@ -19,9 +34,13 @@ export default function Home() {
     atendimento: [],
   });
   const [input, setInput] = useState("");
+  const [pendingAttachments, setPendingAttachments] = useState<
+    ImageAttachment[]
+  >([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const messages = messagesByTab[activeTab];
   const tabConfig = TABS.find((t) => t.id === activeTab)!;
@@ -32,25 +51,116 @@ export default function Home() {
     }
   }, [messages, loading]);
 
+  function fileToAttachment(file: File): Promise<ImageAttachment> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result as string;
+        // dataUrl = "data:image/png;base64,XXXXX"
+        const commaIdx = dataUrl.indexOf(",");
+        const data = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : "";
+        resolve({
+          data,
+          mimeType: file.type,
+          preview: dataUrl,
+          name: file.name,
+        });
+      };
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleFiles(fileList: FileList | null) {
+    if (!fileList || fileList.length === 0) return;
+    setError(null);
+
+    const newAttachments: ImageAttachment[] = [];
+    for (const file of Array.from(fileList)) {
+      if (!ALLOWED_MIME.includes(file.type)) {
+        setError(
+          `Formato não suportado: ${file.name}. Use PNG, JPG, WEBP ou GIF.`
+        );
+        continue;
+      }
+      if (file.size > MAX_FILE_SIZE) {
+        setError(
+          `${file.name} é maior que 8 MB. Reduza o tamanho da imagem antes de enviar.`
+        );
+        continue;
+      }
+      try {
+        const att = await fileToAttachment(file);
+        newAttachments.push(att);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    if (newAttachments.length > 0) {
+      setPendingAttachments((prev) => [...prev, ...newAttachments]);
+    }
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }
+
+  function removeAttachment(index: number) {
+    setPendingAttachments((prev) => prev.filter((_, i) => i !== index));
+  }
+
+  function handlePaste(e: React.ClipboardEvent<HTMLTextAreaElement>) {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    const files: File[] = [];
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      if (item.kind === "file") {
+        const f = item.getAsFile();
+        if (f) files.push(f);
+      }
+    }
+    if (files.length > 0) {
+      e.preventDefault();
+      const dt = new DataTransfer();
+      files.forEach((f) => dt.items.add(f));
+      handleFiles(dt.files);
+    }
+  }
+
   async function sendMessage() {
     const trimmed = input.trim();
-    if (!trimmed || loading) return;
+    const hasAttachments = pendingAttachments.length > 0;
+    if ((!trimmed && !hasAttachments) || loading) return;
 
     setError(null);
-    const userMsg: ChatMessage = { role: "user", content: trimmed };
+    const userMsg: ChatMessage = {
+      role: "user",
+      content: trimmed,
+      attachments: hasAttachments ? pendingAttachments : undefined,
+    };
     const newMessages = [...messages, userMsg];
 
     setMessagesByTab((prev) => ({ ...prev, [activeTab]: newMessages }));
     setInput("");
+    setPendingAttachments([]);
     setLoading(true);
 
     try {
+      // Para a API, mandamos só o necessário (data + mimeType)
+      const apiMessages = newMessages.map((m) => ({
+        role: m.role,
+        content: m.content,
+        attachments: m.attachments?.map((a) => ({
+          data: a.data,
+          mimeType: a.mimeType,
+        })),
+      }));
+
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           tab: activeTab,
-          messages: newMessages,
+          messages: apiMessages,
         }),
       });
 
@@ -73,6 +183,7 @@ export default function Home() {
       // remove a mensagem de usuário falha para o usuário poder reenviar
       setMessagesByTab((prev) => ({ ...prev, [activeTab]: messages }));
       setInput(trimmed);
+      setPendingAttachments(userMsg.attachments || []);
     } finally {
       setLoading(false);
     }
@@ -87,8 +198,12 @@ export default function Home() {
 
   function clearTab() {
     setMessagesByTab((prev) => ({ ...prev, [activeTab]: [] }));
+    setPendingAttachments([]);
     setError(null);
   }
+
+  const canSend =
+    !loading && (input.trim().length > 0 || pendingAttachments.length > 0);
 
   return (
     <div className="flex flex-col h-screen max-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
@@ -146,10 +261,7 @@ export default function Home() {
       </div>
 
       {/* Messages */}
-      <div
-        ref={scrollRef}
-        className="flex-1 overflow-y-auto thin-scroll"
-      >
+      <div ref={scrollRef} className="flex-1 overflow-y-auto thin-scroll">
         <div className="max-w-5xl mx-auto px-4 py-4 space-y-4">
           {messages.length === 0 && !loading && (
             <div className="bg-white rounded-2xl p-6 border border-slate-200 text-sm text-slate-600">
@@ -162,6 +274,13 @@ export default function Home() {
                 {"\n"}
                 {tabConfig.placeholder}
               </div>
+              {activeTab === "cotacao" && (
+                <div className="mt-3 p-3 bg-blue-50 rounded-lg border border-blue-200 text-xs text-blue-800">
+                  📎 <strong>Dica:</strong> nesta aba você pode anexar prints
+                  do voo (📎 clipe abaixo, ou Ctrl+V) que o MilesGO lê a imagem
+                  e gera a mensagem de cotação automaticamente.
+                </div>
+              )}
             </div>
           )}
 
@@ -179,7 +298,19 @@ export default function Home() {
                     : "bg-white border border-slate-200 text-slate-800"
                 }`}
               >
-                {m.content}
+                {m.attachments && m.attachments.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mb-2">
+                    {m.attachments.map((att, idx) => (
+                      <img
+                        key={idx}
+                        src={att.preview}
+                        alt={att.name}
+                        className="rounded-lg max-h-48 border border-white/20"
+                      />
+                    ))}
+                  </div>
+                )}
+                {m.content && <div>{m.content}</div>}
               </div>
             </div>
           ))}
@@ -206,26 +337,87 @@ export default function Home() {
       {/* Input */}
       <div className="border-t border-slate-200 bg-white">
         <div className="max-w-5xl mx-auto px-4 py-3">
+          {/* Preview de anexos pendentes */}
+          {pendingAttachments.length > 0 && (
+            <div className="mb-2 flex flex-wrap gap-2">
+              {pendingAttachments.map((att, idx) => (
+                <div
+                  key={idx}
+                  className="relative group rounded-lg border border-slate-200 overflow-hidden bg-slate-50"
+                >
+                  <img
+                    src={att.preview}
+                    alt={att.name}
+                    className="h-20 w-20 object-cover"
+                  />
+                  <button
+                    onClick={() => removeAttachment(idx)}
+                    className="absolute top-1 right-1 bg-black/60 hover:bg-black/80 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs"
+                    title="Remover"
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
           <div className="flex items-end gap-2 bg-slate-50 rounded-2xl border border-slate-200 px-3 py-2 focus-within:border-brand-500">
+            {/* Botão de anexar */}
+            <button
+              onClick={() => fileInputRef.current?.click()}
+              disabled={loading}
+              className="self-end p-2 text-slate-500 hover:text-brand-600 hover:bg-white rounded-lg transition disabled:opacity-50"
+              title="Anexar imagem (PNG, JPG, WEBP, GIF — até 8 MB)"
+              aria-label="Anexar imagem"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+                stroke="currentColor"
+                className="w-5 h-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"
+                />
+              </svg>
+            </button>
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept={ALLOWED_MIME.join(",")}
+              multiple
+              className="hidden"
+              onChange={(e) => handleFiles(e.target.files)}
+            />
+
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
+              onPaste={handlePaste}
               placeholder={tabConfig.placeholder}
               rows={2}
               className="flex-1 bg-transparent outline-none resize-none text-sm py-1 max-h-40"
               disabled={loading}
             />
+
             <button
               onClick={sendMessage}
-              disabled={loading || !input.trim()}
+              disabled={!canSend}
               className="self-end bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 text-white px-4 py-2 rounded-xl text-sm font-medium transition"
             >
               Enviar
             </button>
           </div>
           <p className="text-[11px] text-slate-400 mt-2">
-            Enter para enviar · Shift+Enter para quebrar linha
+            Enter para enviar · Shift+Enter para quebrar linha · 📎 ou Ctrl+V
+            para anexar imagem
           </p>
         </div>
       </div>

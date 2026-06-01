@@ -89,7 +89,13 @@ Cálculo — 352k Smiles + R$ 312 de taxa, 1 passageiro
   cotacao: `
 ====== MODO ATIVO: ABA MODELO COTAÇÃO ======
 
-OBJETIVO: transformar prints (descritos pelo usuário em texto ou enviados como imagem) em mensagens de cotação prontas para WhatsApp.
+OBJETIVO: transformar prints (imagens enviadas pelo usuário ou dados em texto) em mensagens de cotação prontas para WhatsApp.
+
+QUANDO HOUVER IMAGEM ANEXADA:
+- Leia visualmente o print da tela do voo.
+- Extraia: cia, data, origem, destino, horário de saída, horário de chegada, duração, tipo de voo (direto ou com conexão), conexões, valor original e classe.
+- Se faltar informação CRÍTICA (data, valor, horários), peça o dado faltante antes de gerar a cotação.
+- Se houver dois prints (ida e volta separados), combine os dois numa única mensagem.
 
 REGRAS:
 - Transcreva os dados EXATAMENTE como no print.

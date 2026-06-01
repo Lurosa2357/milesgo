@@ -5,9 +5,17 @@ import { buildSystemPrompt, TabId } from "@/lib/prompts";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+interface ImageAttachment {
+  /** base64 puro (sem o prefixo data:...;base64,) */
+  data: string;
+  /** ex: "image/png", "image/jpeg" */
+  mimeType: string;
+}
+
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
+  attachments?: ImageAttachment[];
 }
 
 interface ChatRequestBody {
@@ -16,6 +24,7 @@ interface ChatRequestBody {
 }
 
 const VALID_TABS: TabId[] = ["rotas", "custo", "cotacao", "atendimento"];
+const ALLOWED_MIME = ["image/png", "image/jpeg", "image/webp", "image/gif"];
 
 export async function POST(req: NextRequest) {
   try {
@@ -52,10 +61,34 @@ export async function POST(req: NextRequest) {
 
     // Mapeia mensagens para o formato do Gemini.
     // No Gemini, o papel do assistente se chama "model".
-    const contents = body.messages.map((m) => ({
-      role: m.role === "assistant" ? "model" : "user",
-      parts: [{ text: m.content }],
-    }));
+    // Cada mensagem pode ter texto e/ou imagens (inlineData).
+    const contents = body.messages.map((m) => {
+      const parts: Array<
+        | { text: string }
+        | { inlineData: { mimeType: string; data: string } }
+      > = [];
+
+      if (m.attachments && m.attachments.length > 0) {
+        for (const att of m.attachments) {
+          if (!ALLOWED_MIME.includes(att.mimeType)) continue;
+          parts.push({
+            inlineData: {
+              mimeType: att.mimeType,
+              data: att.data,
+            },
+          });
+        }
+      }
+
+      // O Gemini exige pelo menos 1 part de texto por mensagem.
+      const text = m.content?.trim() || (m.role === "user" ? "(imagem)" : "");
+      parts.push({ text });
+
+      return {
+        role: m.role === "assistant" ? "model" : "user",
+        parts,
+      };
+    });
 
     const response = await ai.models.generateContent({
       model,
