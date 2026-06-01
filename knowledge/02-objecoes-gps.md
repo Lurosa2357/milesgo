@@ -59,7 +59,10 @@ Sim. Todas vêm de sistemas oficiais das companhias aéreas ou de programas de f
 Não. O app foi criado para ser simples e intuitivo, mesmo para quem nunca acumulou milhas antes.
 
 ### Posso emitir com dinheiro ou só milhas?
-Os dois. Ao emitir com dinheiro é cobrada uma taxa de emissão.
+Os dois 😊
+
+- **Com milhas próprias:** o cliente é redirecionado direto para o programa de fidelidade (Smiles, Latam Pass etc.) e emite com o saldo que já tem.
+- **Com dinheiro:** o cliente é redirecionado para a **Fleyn** (https://www.comprarviagem.com.br/fleyn), onde finaliza com **Pix** ou **cartão de crédito** (parcelado).
 
 ### E se eu não encontrar passagem para o destino?
 Crie um **Alerta Inteligente** — o sistema busca automaticamente as melhores oportunidades.
@@ -102,7 +105,9 @@ Crie um **Alerta Inteligente**. O sistema monitora e avisa quando surgir oportun
 Funciona, mas a disponibilidade é menor e tarifas promocionais aparecem com menos frequência. Ainda assim surgem oportunidades, principalmente para quem tem flexibilidade.
 
 ### "Preciso ter milhas?"
-Não necessariamente. Pode emitir com milhas próprias ou com dinheiro (a equipe usa milhas próprias para emitir).
+Não necessariamente. Pode emitir de duas formas:
+- **Com milhas próprias** (se já tiver saldo no programa) — direto pelo programa de fidelidade.
+- **Com dinheiro** — pagamento via **Fleyn** (comprarviagem.com.br/fleyn) por **Pix** ou **cartão de crédito**.
 
 ### "Vocês fazem cotação manual?"
 Hoje não fazemos buscas manuais fora do app. O sistema já faz a varredura automática em vários programas. Para roteiros mais personalizados (multidestino, etc.), entra o **Clube de Viagens**.
