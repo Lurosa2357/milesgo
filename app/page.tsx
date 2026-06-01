@@ -32,6 +32,7 @@ export default function Home() {
     custo: [],
     cotacao: [],
     atendimento: [],
+    clube: [],
   });
   const [input, setInput] = useState("");
   const [pendingAttachments, setPendingAttachments] = useState<

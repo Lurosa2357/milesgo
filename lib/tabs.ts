@@ -1,5 +1,10 @@
 // Definições de abas — seguras para uso no client (sem dependência de fs).
-export type TabId = "rotas" | "custo" | "cotacao" | "atendimento";
+export type TabId =
+  | "rotas"
+  | "custo"
+  | "cotacao"
+  | "atendimento"
+  | "clube";
 
 export interface TabConfig {
   id: TabId;
@@ -41,5 +46,14 @@ export const TABS: TabConfig[] = [
     shortDescription: "Quebra de objeções, encaminhamentos e respostas-padrão",
     placeholder:
       "Ex: Cliente disse que achou mais barato no Skyscanner. Como respondo?",
+  },
+  {
+    id: "clube",
+    label: "Clube de Viagens",
+    emoji: "💎",
+    shortDescription:
+      "Atendimento de membros do Clube — objeções, fichas e regras",
+    placeholder:
+      "Ex: Cliente reclamou que não conseguiu 95% de desconto. Como respondo?",
   },
 ];
