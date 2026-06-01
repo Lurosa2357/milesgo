@@ -23,7 +23,13 @@ interface ChatRequestBody {
   messages: ChatMessage[];
 }
 
-const VALID_TABS: TabId[] = ["rotas", "custo", "cotacao", "atendimento"];
+const VALID_TABS: TabId[] = [
+  "rotas",
+  "custo",
+  "cotacao",
+  "atendimento",
+  "clube",
+];
 const ALLOWED_MIME = ["image/png", "image/jpeg", "image/webp", "image/gif"];
 
 export async function POST(req: NextRequest) {
@@ -43,7 +49,7 @@ export async function POST(req: NextRequest) {
 
     if (!body || !VALID_TABS.includes(body.tab)) {
       return NextResponse.json(
-        { error: "Aba inválida. Use: rotas, custo, cotacao ou atendimento." },
+        { error: "Aba inválida. Use: rotas, custo, cotacao, atendimento ou clube." },
         { status: 400 }
       );
     }
