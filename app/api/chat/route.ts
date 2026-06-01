@@ -1,4 +1,4 @@
-import Anthropic from "@anthropic-ai/sdk";
+import { GoogleGenAI } from "@google/genai";
 import { NextRequest, NextResponse } from "next/server";
 import { buildSystemPrompt, TabId } from "@/lib/prompts";
 
@@ -19,12 +19,12 @@ const VALID_TABS: TabId[] = ["rotas", "custo", "cotacao", "atendimento"];
 
 export async function POST(req: NextRequest) {
   try {
-    const apiKey = process.env.ANTHROPIC_API_KEY;
+    const apiKey = process.env.GOOGLE_API_KEY;
     if (!apiKey) {
       return NextResponse.json(
         {
           error:
-            "ANTHROPIC_API_KEY não configurada. Adicione no arquivo .env.local ou nas variáveis de ambiente do deploy.",
+            "GOOGLE_API_KEY não configurada. Adicione no arquivo .env.local ou nas variáveis de ambiente do deploy.",
         },
         { status: 500 }
       );
@@ -46,29 +46,33 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const client = new Anthropic({ apiKey });
-    const model = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5";
-    const system = buildSystemPrompt(body.tab);
+    const ai = new GoogleGenAI({ apiKey });
+    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const systemPrompt = buildSystemPrompt(body.tab);
 
-    const response = await client.messages.create({
+    // Mapeia mensagens para o formato do Gemini.
+    // No Gemini, o papel do assistente se chama "model".
+    const contents = body.messages.map((m) => ({
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: m.content }],
+    }));
+
+    const response = await ai.models.generateContent({
       model,
-      max_tokens: 2048,
-      system,
-      messages: body.messages.map((m) => ({
-        role: m.role,
-        content: m.content,
-      })),
+      contents,
+      config: {
+        systemInstruction: systemPrompt,
+        maxOutputTokens: 2048,
+        temperature: 0.4,
+      },
     });
 
-    const text = response.content
-      .filter((block): block is Anthropic.TextBlock => block.type === "text")
-      .map((b) => b.text)
-      .join("\n");
+    const text = response.text || "(resposta vazia)";
 
     return NextResponse.json({
       reply: text,
-      usage: response.usage,
-      model: response.model,
+      model,
+      usage: response.usageMetadata,
     });
   } catch (err) {
     const message =

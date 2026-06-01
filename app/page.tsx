@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { TABS, TabId } from "@/lib/prompts";
+import { TABS, TabId } from "@/lib/tabs";
 
 interface ChatMessage {
   role: "user" | "assistant";

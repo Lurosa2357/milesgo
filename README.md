@@ -1,6 +1,6 @@
 # MilesGO ✈️
 
-Assistente interno do **Time de Emissões** com IA Claude (Anthropic), focado em quatro fluxos:
+Assistente interno do **Time de Emissões** com IA **Google Gemini** (gratuito), focado em quatro fluxos:
 
 | Aba | Função |
 |---|---|
@@ -17,8 +17,16 @@ A inteligência fica em `knowledge/*.md` (prompt principal, tabela de milheiros,
 
 - **Next.js 14** (App Router) + **TypeScript**
 - **Tailwind CSS** para a UI
-- **@anthropic-ai/sdk** para chamar o Claude
+- **@google/genai** (Google GenAI SDK) para chamar o Gemini
 - Sem banco de dados — base de conhecimento é lida do disco a cada requisição
+
+---
+
+## 🆓 100% gratuito
+
+- **Hospedagem:** Vercel Hobby (grátis)
+- **IA:** Google Gemini Flash — camada gratuita generosa (~1.500 requisições/dia)
+- **Total:** R$ 0,00 para uso interno de equipe
 
 ---
 
@@ -29,23 +37,23 @@ A inteligência fica em `knowledge/*.md` (prompt principal, tabela de milheiros,
 npm install
 ```
 
-### 2. Configurar a chave da Anthropic
+### 2. Configurar a chave do Google AI Studio (grátis)
+
+1. Acesse: https://aistudio.google.com/app/apikey
+2. Faça login com Google
+3. Clique em **Create API Key**
+4. Copie a chave (começa com `AIza...`)
 
 Copie o exemplo e cole sua chave:
-
 ```bash
 cp .env.example .env.local
 ```
 
 Edite `.env.local`:
-
 ```
-ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxx
-ANTHROPIC_MODEL=claude-sonnet-4-5
+GOOGLE_API_KEY=AIzaXXXXXXXXXXXXXXXXXXXXXXXXX
+GEMINI_MODEL=gemini-2.5-flash
 ```
-
-> A chave é obtida em https://console.anthropic.com/ → Settings → API Keys.
-> É necessário ter crédito na conta (mínimo US$ 5).
 
 ### 3. Subir em modo dev
 ```bash
@@ -56,22 +64,23 @@ Acesse http://localhost:3000
 
 ---
 
-## ☁️ Deploy na Vercel (recomendado)
+## ☁️ Deploy na Vercel (gratuito, recomendado)
 
-1. Acesse https://vercel.com e faça login com a conta GitHub.
-2. Clique em **Add New → Project** e selecione o repositório `Lurosa2357/claude`.
-3. Em **Environment Variables**, adicione:
-   - `ANTHROPIC_API_KEY` = sua chave
-   - `ANTHROPIC_MODEL` = `claude-sonnet-4-5` (opcional)
-4. Clique em **Deploy**. Em poucos minutos você terá uma URL pública (ex.: `https://milesgo.vercel.app`).
+1. Acesse https://vercel.com e faça login com GitHub.
+2. **Add New → Project** → selecione o repositório `Lurosa2357/claude`.
+3. **Framework Preset:** Next.js (deve ser detectado automaticamente).
+4. Em **Environment Variables**, adicione:
+   - `GOOGLE_API_KEY` = sua chave `AIza...`
+   - `GEMINI_MODEL` = `gemini-2.5-flash` (opcional)
+5. Clique em **Deploy**. Em ~2 min você terá uma URL pública.
 
-A equipe acessa direto pela URL — sem precisar de ChatGPT Plus, sem instalar nada.
+A equipe acessa direto pela URL — sem login, sem instalar nada.
 
 ---
 
 ## 📚 Como atualizar a base de conhecimento
 
-Cada arquivo dentro de `knowledge/` é carregado automaticamente como contexto para o Claude.
+Cada arquivo dentro de `knowledge/` é carregado automaticamente como contexto para o Gemini.
 
 ```
 knowledge/
@@ -88,7 +97,7 @@ knowledge/
 2. Faça commit e push.
 3. A Vercel reimplanta automaticamente — o novo conteúdo já entra em vigor.
 
-> Não precisa rebuild manual nem treinar modelo: o Claude lê o arquivo a cada conversa.
+> Não precisa rebuild manual nem treinar modelo: o Gemini lê o arquivo a cada conversa.
 
 ---
 
@@ -97,13 +106,14 @@ knowledge/
 ```
 .
 ├── app/
-│   ├── api/chat/route.ts   # Endpoint que conversa com o Claude
+│   ├── api/chat/route.ts   # Endpoint que conversa com o Gemini
 │   ├── globals.css         # Estilos Tailwind
 │   ├── layout.tsx          # Layout raiz
 │   └── page.tsx            # Tela do chat com seletor de abas
 ├── lib/
-│   ├── knowledge.ts        # Carrega arquivos .md do disco
-│   └── prompts.ts          # Definição das 4 abas + system prompts
+│   ├── tabs.ts             # Definição das 4 abas (compartilhado client/server)
+│   ├── knowledge.ts        # Carrega arquivos .md do disco (server)
+│   └── prompts.ts          # System prompts (server)
 ├── knowledge/              # Base de conhecimento (markdown)
 ├── package.json
 ├── tsconfig.json
@@ -117,10 +127,9 @@ knowledge/
 
 ## 🔒 Segurança e custo
 
-- A chave da Anthropic **nunca** sai do servidor — fica em variável de ambiente.
-- Custo aproximado para uso interno (Claude Sonnet 4.5): poucos dólares/mês, dependendo do volume.
-- Cada chamada gasta ~5–15k tokens (sistema com base de conhecimento + resposta).
-- Para reduzir custo, é possível trocar o modelo via `ANTHROPIC_MODEL` (ex.: `claude-haiku-4-5`).
+- A chave do Google **nunca** sai do servidor — fica em variável de ambiente.
+- O Gemini Flash tem camada gratuita generosa: 15 RPM, 1.500 RPD, 1M TPM.
+- Para uso intenso, é possível mudar para `gemini-2.5-pro` via `GEMINI_MODEL`.
 
 ---
 
