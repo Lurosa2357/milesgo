@@ -42,29 +42,30 @@ As ofertas exibidas representam oportunidades promocionais identificadas, podend
 
 ## Como emitir a passagem
 
-### Opção 1 — Emitir com Dinheiro
-Para quem não possui milhas suficientes.
+No app aparecem **2 opções de pagamento** para o cliente:
 
-**Como funciona:** a equipe interna do App Sistema GPS utiliza milhas próprias para emitir a passagem em seu nome. Por isso é cobrada uma **taxa de emissão**, correspondente ao uso das milhas e ao serviço de intermediação.
+### Opção 1 — Pagar com Milhas
+Para quem **já possui milhas suficientes** no programa de fidelidade da oferta.
 
-**Para seguir:**
-1. Toque no botão disponível nesta opção.
-2. Você é direcionado para falar diretamente com a equipe do app.
-3. A equipe confirma a disponibilidade da oferta, valida valores e orienta sobre os próximos passos.
+**Como funciona:** ao tocar nesta opção, o cliente é redirecionado **direto para o programa de fidelidade** correspondente (Smiles, Latam Pass, TudoAzul, etc.), onde realiza a busca e a emissão por conta própria com o saldo de milhas que já possui.
 
-> Passagens estão sujeitas à disponibilidade e à validação de critérios específicos antes da emissão.
-
-### Opção 2 — Emitir com Minhas Milhas
-Para quem já possui milhas suficientes no programa informado.
-
-**Como funciona:** você é redirecionado ao site oficial da cia, onde realiza a busca e a emissão por conta própria.
-
-**Para facilitar a emissão**, use exatamente as informações do app:
+**Para facilitar a emissão**, o cliente deve usar exatamente as informações exibidas no app:
 - classe do voo
 - datas de ida e volta
 - aeroportos de origem e destino
 
-> A disponibilidade e os valores finais são definidos pela cia ou programa no momento da busca.
+> A disponibilidade e os valores finais são definidos pelo programa de fidelidade no momento da busca.
+
+### Opção 2 — Pagar com Dinheiro
+Para quem **não possui milhas suficientes** ou prefere pagar em dinheiro.
+
+**Como funciona:** ao tocar nesta opção, o cliente é redirecionado para a **Fleyn** (https://www.comprarviagem.com.br/fleyn), onde finaliza a compra com:
+- 💳 **Cartão de crédito** (com possibilidade de parcelamento)
+- ⚡ **Pix**
+
+A Fleyn realiza a emissão usando o banco próprio de milhas e o cliente recebe a passagem normalmente.
+
+> Passagens estão sujeitas à disponibilidade no momento da finalização da compra.
 
 ---
 
