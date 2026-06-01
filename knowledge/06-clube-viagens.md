@@ -88,6 +88,16 @@ O Clube **não é um app de busca automática** como o Sistema GPS. É uma opera
 
 > Entendo sua expectativa 😊
 >
+> Esse trecho e essas datas tiveram **pouca disponibilidade promocional** no momento da pesquisa, então o cenário que conseguimos foi o melhor disponível agora.
+>
+> Posso reabrir uma nova análise com **flexibilidade de 2 a 3 dias** na ida ou na volta? Em geral, uma pequena variação muda bastante a estratégia possível ✈️
+
+---
+
+## 🔹 "Esperava 95% de desconto" (versão clássica — explicação do funcionamento)
+
+> Entendo sua expectativa 😊
+>
 > O Clube não trabalha com **um percentual fixo** de desconto. O que entregamos é a **melhor estratégia possível** no momento da pesquisa, considerando todos os programas de fidelidade, banco próprio de milhas e rotas alternativas.
 >
 > Em algumas viagens isso resulta em economias bem expressivas. Em outras, principalmente em alta temporada ou rotas com pouca disponibilidade, a economia é menor — mas ainda é a melhor condição encontrada.
@@ -198,15 +208,25 @@ O Clube **não é um app de busca automática** como o Sistema GPS. É uma opera
 
 ---
 
-## 🔹 Cliente irritado / muito insatisfeito
+## 🔹 Cliente irritado / muito insatisfeito (PRIMEIRA mensagem)
 
 > Sinto muito por essa experiência 💛
 >
-> Entendo a frustração, e quero realmente entender o que aconteceu para te dar a melhor resposta possível.
+> A análise que entregamos foi a **melhor estratégia disponível** para o seu trecho e essas datas — o cenário ainda está limitado pela disponibilidade do mercado nesse momento.
 >
-> Você pode me contar um pouco mais sobre o que está sentindo? Vou te acompanhar pessoalmente nesse retorno.
+> Posso reabrir uma busca com mais **flexibilidade de datas** ou considerar **um aeroporto alternativo** próximo? Em geral, uma pequena variação abre opções bem melhores ✈️
 
-> Princípio: **acolher antes de explicar**. Nunca discutir, nunca apontar erro do cliente. Conduzir para uma conversa calma com o concierge ou suporte.
+---
+
+## 🔹 Cliente irritado e já recebeu acolhimento — NÃO repetir, ir para solução prática
+
+> Entendo perfeitamente.
+>
+> O que costuma destravar nesse cenário é trabalhar com **2 a 3 dias de flexibilidade** na ida ou volta, ou considerar aeroportos próximos (ex.: **GRU** no lugar de CGH).
+>
+> Quer que eu já abra essa nova análise pra você?
+
+> Princípio: **acolher UMA VEZ, depois ir direto para o caminho prático**. NÃO repetir o acolhimento em mensagens seguintes. NÃO escalar para "liderança". NÃO pedir mais detalhes se o cliente já contou.
 
 ---
 
