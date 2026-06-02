@@ -17,16 +17,20 @@ A inteligência fica em `knowledge/*.md` (prompt principal, tabela de milheiros,
 
 - **Next.js 14** (App Router) + **TypeScript**
 - **Tailwind CSS** para a UI
-- **@google/genai** (Google GenAI SDK) para chamar o Gemini
+- **@google/genai** — provedor primário (Gemini, suporta imagens)
+- **Groq API** (HTTP direto) — provedor de fallback (Llama 3.3 70B)
 - Sem banco de dados — base de conhecimento é lida do disco a cada requisição
 
 ---
 
-## 🆓 100% gratuito
+## 🆓 100% gratuito (com fallback automático)
 
 - **Hospedagem:** Vercel Hobby (grátis)
-- **IA:** Google Gemini Flash — camada gratuita generosa (~1.500 requisições/dia)
-- **Total:** R$ 0,00 para uso interno de equipe
+- **IA primária:** Google Gemini 2.0 Flash — camada gratuita de **~1.500 requisições/dia** (suporta imagens)
+- **IA fallback:** Groq Llama 3.3 70B — camada gratuita de **~1.000 requisições/dia** (texto puro, ultra rápido)
+- **Total combinado:** ~2.500 requisições/dia gratuitas, sem precisar de cartão.
+
+Quando o Gemini bate o limite diário, o sistema cai automaticamente no Groq sem o usuário perceber. Quando há imagem anexada (aba Cotação), só o Gemini é usado (Groq não lê imagens).
 
 ---
 
@@ -37,14 +41,21 @@ A inteligência fica em `knowledge/*.md` (prompt principal, tabela de milheiros,
 npm install
 ```
 
-### 2. Configurar a chave do Google AI Studio (grátis)
+### 2. Configurar as chaves de IA (grátis, sem cartão)
 
+#### Gemini (primário, suporta imagens)
 1. Acesse: https://aistudio.google.com/app/apikey
 2. Faça login com Google
 3. Clique em **Create API Key**
 4. Copie a chave (começa com `AIza...`)
 
-Copie o exemplo e cole sua chave:
+#### Groq (fallback, texto puro)
+1. Acesse: https://console.groq.com/keys
+2. Faça login (pode usar Google)
+3. Clique em **Create API Key**
+4. Copie a chave (começa com `gsk_...`)
+
+Copie o exemplo e cole as chaves:
 ```bash
 cp .env.example .env.local
 ```
@@ -52,8 +63,12 @@ cp .env.example .env.local
 Edite `.env.local`:
 ```
 GOOGLE_API_KEY=AIzaXXXXXXXXXXXXXXXXXXXXXXXXX
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-2.0-flash
+GROQ_API_KEY=gsk_XXXXXXXXXXXXXXXXXXXXXXXXX
+GROQ_MODEL=llama-3.3-70b-versatile
 ```
+
+> Você pode rodar com **só uma das chaves** (sem fallback) se preferir — basta omitir a outra.
 
 ### 3. Subir em modo dev
 ```bash
@@ -70,8 +85,10 @@ Acesse http://localhost:3000
 2. **Add New → Project** → selecione o repositório `Lurosa2357/claude`.
 3. **Framework Preset:** Next.js (deve ser detectado automaticamente).
 4. Em **Environment Variables**, adicione:
-   - `GOOGLE_API_KEY` = sua chave `AIza...`
-   - `GEMINI_MODEL` = `gemini-2.5-flash` (opcional)
+   - `GOOGLE_API_KEY` = sua chave Gemini (`AIza...`)
+   - `GEMINI_MODEL` = `gemini-2.0-flash` (opcional)
+   - `GROQ_API_KEY` = sua chave Groq (`gsk_...`) — habilita o fallback
+   - `GROQ_MODEL` = `llama-3.3-70b-versatile` (opcional)
 5. Clique em **Deploy**. Em ~2 min você terá uma URL pública.
 
 A equipe acessa direto pela URL — sem login, sem instalar nada.
