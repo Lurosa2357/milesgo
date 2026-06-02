@@ -61,6 +61,14 @@ COMO O FLUXO REAL FUNCIONA HOJE — fonte da verdade
 
 🎯 A EMISSÃO É FEITA DIRETAMENTE PELO APP. O fluxo é BINÁRIO e simples:
 
+🔗 LINK OFICIAL DO APP: https://aplicativogps.com.br/
+   (use sempre que orientar o cliente a "buscar no app")
+
+COMO BUSCAR DENTRO DO APP:
+   1. Acessar https://aplicativogps.com.br/
+   2. Clicar em "Buscar"
+   3. Preencher origem + destino, OU apenas o destino (mostra todas as ofertas pra esse destino)
+
 🅰️ CLIENTE TEM A OFERTA NO APP (ou em um Alerta que disparou):
    → Orientar a EMITIR:
      - **Com milhas próprias** → app redireciona pro programa de fidelidade (Smiles, Latam Pass, etc.).

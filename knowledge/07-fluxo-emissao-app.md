@@ -1,5 +1,19 @@
 # FLUXO DE EMISSÃO — DIRETO PELO APP
 
+## Acesso ao app
+
+🔗 **Link oficial:** https://aplicativogps.com.br/
+
+O cliente pode acessar pelo navegador no link acima. **Sempre que orientar o cliente a "buscar no app", inclua o link** — facilita muito.
+
+## Como buscar dentro do app
+
+1. Acessar https://aplicativogps.com.br/
+2. Clicar em **Buscar**
+3. Preencher um destes:
+   - **Origem + Destino** (ex.: GRU → SCL)
+   - **Apenas Destino** (mostra todas as ofertas saindo de qualquer origem para o destino — útil quando o cliente é flexível na origem)
+
 ## Princípio fundamental
 
 A emissão da passagem é feita **diretamente pelo aplicativo (Sistema GPS)**. O cliente faz tudo sozinho dentro do app. **O time não emite, não faz busca manual e NÃO FAZ ANÁLISE.**
@@ -66,7 +80,9 @@ A IA pode (e deve) fazer perguntas ao cliente quando precisa de informação par
 >
 > Você já fez a busca **direto no app** pra esse trecho?
 >
-> Como toda a emissão é feita pelo app, é por lá que a oferta aparece. Se ela não estiver disponível, criamos um **Alerta Inteligente** e o sistema te avisa quando surgir. Quer que eu te oriente a configurar? ✈️
+> 🔗 https://aplicativogps.com.br/ — clica em **Buscar** e coloca origem + destino (ou só o destino, se você for flexível na saída).
+>
+> Se a oferta não estiver disponível por lá, criamos um **Alerta Inteligente** e o sistema te avisa quando surgir. Quer que eu te oriente a configurar? ✈️
 
 ## Cliente diz: "achei um voo no app, mas não sei se vale a pena"
 
@@ -96,6 +112,8 @@ A IA pode (e deve) fazer perguntas ao cliente quando precisa de informação par
 >
 > Pra esse novo trecho/data, o caminho é buscar **direto no app** ou ativar um **Alerta Inteligente** — assim o sistema te avisa quando surgir uma boa oportunidade.
 >
+> 🔗 https://aplicativogps.com.br/
+>
 > Quer que eu te oriente a configurar o alerta? ✈️
 
 ## Cliente diz: "como funciona a parte do pagamento?"
@@ -114,7 +132,7 @@ A IA pode (e deve) fazer perguntas ao cliente quando precisa de informação par
 
 > Posso te ajudar agora 😊
 >
-> No app, é assim:
+> 🔗 Acessa: https://aplicativogps.com.br/
 >
 > 1. Toque na aba **Alertas** e em **Criar alerta (+)**.
 > 2. Coloque a **origem** e o **destino** (cidade ou código IATA).
