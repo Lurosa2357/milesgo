@@ -2,82 +2,59 @@
 
 ## Princípio fundamental
 
-A emissão da passagem é feita **diretamente pelo aplicativo (Sistema GPS)**. O cliente não precisa do time interno para emitir uma passagem que apareceu no app — ele faz tudo sozinho dentro do próprio app.
+A emissão da passagem é feita **diretamente pelo aplicativo (Sistema GPS)**. O cliente faz tudo sozinho dentro do app. **O time não emite, não faz busca manual e NÃO FAZ ANÁLISE.**
 
-## Como o cliente emite (passo a passo)
+## O fluxo é binário
 
-1. **Acessa o app.**
-2. **Busca o trecho desejado** na aba de busca, ou cria um **Alerta Inteligente** caso o trecho não esteja disponível.
-3. Quando aparece a oferta, escolhe entre **2 opções de pagamento**:
+### 🅰️ Tem a oferta no app
+→ Orientar o cliente a **emitir**:
+- 🪙 **Com milhas próprias:** o app redireciona pro programa de fidelidade (Smiles, Latam Pass, TudoAzul, etc.)
+- 💵 **Com dinheiro:** o app redireciona pra **Fleyn** (https://www.comprarviagem.com.br/fleyn) — pagamento via **Pix** ou **cartão de crédito (parcelado)**
 
-   ### 🪙 Opção 1 — Pagar com Milhas
-   - Para quem **já tem milhas** no programa de fidelidade da oferta.
-   - O app redireciona **direto para o programa de fidelidade** (Smiles, Latam Pass, TudoAzul, etc.).
-   - O cliente faz a busca usando exatamente os dados da oferta (classe, datas, aeroportos) e emite com o saldo dele.
+### 🅱️ Não tem a oferta no app
+→ Orientar o cliente a **criar um Alerta Inteligente**.
+→ Podemos **ajudar a configurar** o alerta passo a passo.
 
-   ### 💵 Opção 2 — Pagar com Dinheiro
-   - Para quem **não tem milhas** ou prefere pagar em reais.
-   - O app redireciona para a **Fleyn**: https://www.comprarviagem.com.br/fleyn
-   - Pagamento via **Pix** ou **cartão de crédito (parcelado)**.
-   - A Fleyn realiza a emissão usando o banco próprio de milhas.
+**Não existe um terceiro caminho.** Não tem "deixa eu fazer uma análise pra você".
 
-## O que o time de atendimento faz (e o que NÃO faz)
+---
 
-### O time FAZ:
-- ✅ Esclarecer dúvidas sobre o app e como usá-lo.
-- ✅ Quebrar objeções (preço alto, expectativa de desconto, comparações com outros sites, etc.).
-- ✅ Orientar o cliente sobre Alerta Inteligente quando o trecho não tem disponibilidade.
-- ✅ Encaminhar para o Clube de Viagens quando o pedido é mais estratégico (multidestino, várias datas, combinação de cabines, etc.).
-- ✅ Fazer cotação pontual quando o cliente envia um print/oferta vinda do app pra montar a mensagem de WhatsApp.
+## O que o time NÃO faz (importante!)
 
-### O time NÃO FAZ:
+- ❌ Análise se uma oferta "vale a pena" ou não.
+- ❌ Comparação entre ofertas do app.
+- ❌ Comparação com sites externos (Skyscanner, Google Flights, etc.).
+- ❌ Recomendação de qual voo escolher.
+- ❌ Avaliação técnica de cias, conexões, tempo de voo.
+- ❌ Busca manual fora do app.
 - ❌ Emissão manual da passagem.
-- ❌ Busca manual fora do app (varredura de programas de fidelidade no lugar do cliente).
 - ❌ Negociação de tarifa com a companhia aérea.
-- ❌ Reserva de assento ou alteração junto à cia.
+
+## O que o time FAZ
+
+- ✅ Esclarecer dúvidas sobre como o app funciona.
+- ✅ Orientar o cliente a buscar direto no app (caminho 🅰️).
+- ✅ Orientar o cliente a criar um Alerta Inteligente (caminho 🅱️).
+- ✅ Ajudar o cliente a **configurar o alerta** passo a passo.
+- ✅ Quebrar objeções (tarifa dinâmica, expectativa de desconto, etc.).
+- ✅ Encaminhar para Clube de Viagens quando o pedido é estratégico/multidestino.
+- ✅ Gerar mensagem de cotação para WhatsApp a partir de um print existente (uso interno do time, aba Cotação) — isso é **formatação**, não análise.
 
 ---
 
 # PERGUNTAS DIAGNÓSTICAS — quando usar
 
-A IA pode (e deve) fazer perguntas ao cliente quando precisa de informação para dar a resposta certa. A regra: **só pergunte o que ainda não foi dito**. Não peça info que o cliente já trouxe.
+A IA pode (e deve) fazer perguntas ao cliente quando precisa de informação para dar a resposta certa. A regra: **só pergunte o que ainda não foi dito**.
 
-## Perguntas mais comuns
+## Perguntas que ajudam a descobrir 🅰️ ou 🅱️
 
 | Situação | Pergunta sugerida |
 |---|---|
 | Cliente fala que não está achando o trecho | "Você já fez a busca direto no app pra esse trecho?" |
 | Cliente fala em geral sobre uma oferta | "A oferta apareceu na aba **Ofertas** ou está dentro de um **Alerta**?" |
 | Cliente quer emitir mas não decidiu como pagar | "Você quer pagar com **milhas próprias** (se já tiver saldo) ou em **dinheiro** (Pix/cartão pela Fleyn)?" |
-| Cliente quer datas próximas mas não específicas | "Tem alguma flexibilidade nas datas? Em geral 1 a 3 dias mudam bastante o cenário." |
-| Cliente fala sobre uma cotação específica | "Pode me mandar o print da oferta que apareceu pra você no app?" |
-| Cliente reclama do valor | "O valor que você viu é em milhas (com estimativa em reais) ou em dinheiro pela Fleyn?" |
-
-## Modelos de mensagem
-
-### "Você já fez a busca no app?"
-
-> Antes de seguir, posso te perguntar uma coisa? 😊
->
-> Você já fez a busca **direto no app** pra esse trecho? Como toda a emissão acontece pelo próprio app, vale conferir lá primeiro — pode ser que a oferta exata que você precisa esteja disponível agora.
->
-> Se não aparecer, a gente cria um **Alerta Inteligente** e o sistema te avisa assim que surgir. ✈️
-
-### "A oferta apareceu no app ou no alerta?"
-
-> Pra eu te ajudar do jeito certo, me conta uma coisa rapidinho 😊
->
-> Essa oferta apareceu pra você na aba de **Ofertas** ou veio através de um **Alerta** que você já tinha cadastrado?
->
-> Saber isso me ajuda a entender o que tá disponível agora e o melhor caminho pra emissão.
-
-### "Como prefere pagar?"
-
-> Pra finalizar, só uma confirmação 😊
->
-> Você quer emitir essa passagem com **milhas próprias** (se você já tiver saldo no programa de fidelidade) ou prefere **pagar em dinheiro** (Pix ou cartão parcelado, pela Fleyn)?
->
-> Cada caminho é direto pelo app, mas o redirecionamento muda conforme o que você escolher. ✈️
+| Cliente quer datas próximas mas não específicas | "Tem alguma flexibilidade nas datas? Posso configurar o alerta com uma janela maior." |
+| Cliente quer começar a monitorar | "Quer que eu te oriente a configurar um **Alerta Inteligente** agora?" |
 
 ---
 
@@ -89,24 +66,59 @@ A IA pode (e deve) fazer perguntas ao cliente quando precisa de informação par
 >
 > Você já fez a busca **direto no app** pra esse trecho?
 >
-> Como toda a emissão é feita pelo app, é bem provável que o caminho mais rápido seja conferir lá. Se o trecho não aparecer, criamos um **Alerta Inteligente** e o sistema te avisa quando surgir.
->
-> Quer que eu te oriente como criar o alerta? ✈️
+> Como toda a emissão é feita pelo app, é por lá que a oferta aparece. Se ela não estiver disponível, criamos um **Alerta Inteligente** e o sistema te avisa quando surgir. Quer que eu te oriente a configurar? ✈️
 
-## Cliente diz: "achei um voo no app mas não sei se vale a pena"
+## Cliente diz: "achei um voo no app, mas não sei se vale a pena"
 
-> Posso te ajudar a avaliar 😊
+> Essa decisão é totalmente sua 😊
 >
-> Pode me mandar o **print da oferta** que apareceu? Assim eu confirmo as condições (cia, conexões, classe, valor) e te dou um retorno claro.
+> Por aqui não fazemos análise se uma oferta vale a pena ou não — quem define é você, com base nas suas datas, orçamento e preferências.
+>
+> Se a oferta apareceu pra você no app e atende o que você precisa, é só seguir com a emissão direto por lá:
+> 🪙 **com milhas próprias** (vai pro programa de fidelidade) ou
+> 💵 **em dinheiro** (vai pra Fleyn, com Pix ou cartão).
+>
+> Quer ajuda em algum desses caminhos?
+
+## Cliente diz: "qual oferta vocês recomendam?" / "qual a melhor opção?"
+
+> A escolha sempre é sua 😊
+>
+> Por aqui não recomendamos uma oferta específica nem fazemos comparação — quem define o que é melhor pro seu caso é você, com base nas suas datas e orçamento.
+>
+> O caminho é simples: se a oferta apareceu no app, é só emitir direto por lá (com milhas ou pela Fleyn em dinheiro). Se ainda não apareceu, ativamos um **Alerta Inteligente** pra você ser avisado quando surgir.
+>
+> Em qual desses dois cenários você está agora?
+
+## Cliente diz: "queria fazer uma nova cotação" (e ele já teve uma antes)
+
+> Como havíamos informado, a **cotação pontual** é um benefício que pode ser utilizado **uma única vez** 😊
+>
+> Pra esse novo trecho/data, o caminho é buscar **direto no app** ou ativar um **Alerta Inteligente** — assim o sistema te avisa quando surgir uma boa oportunidade.
+>
+> Quer que eu te oriente a configurar o alerta? ✈️
 
 ## Cliente diz: "como funciona a parte do pagamento?"
 
 > Bem simples 😊
 >
-> Dentro do app, na própria oferta, aparecem **2 opções** de pagamento:
+> Dentro do app, na própria oferta, aparecem **2 opções**:
 >
 > 🪙 **Com milhas próprias** — o app redireciona direto pro programa de fidelidade (Smiles, Latam Pass, etc.) e você emite com o seu saldo.
 >
 > 💵 **Em dinheiro** — o app redireciona para a **Fleyn** (comprarviagem.com.br/fleyn), onde você paga com **Pix** ou **cartão parcelado**.
 >
 > Qual desses caminhos faz mais sentido pra você?
+
+## Cliente diz: "quero criar um alerta mas não sei como"
+
+> Posso te ajudar agora 😊
+>
+> No app, é assim:
+>
+> 1. Toque na aba **Alertas** e em **Criar alerta (+)**.
+> 2. Coloque a **origem** e o **destino** (cidade ou código IATA).
+> 3. Escolha a **data de ida** (e volta, se quiser).
+> 4. Salvar.
+>
+> O sistema considera 10 dias antes e 10 dias depois da data, então você ganha uma janela boa de oportunidades. Quer que eu confirme com você os dados antes de salvar?
