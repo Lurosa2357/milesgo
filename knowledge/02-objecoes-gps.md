@@ -110,7 +110,7 @@ Não necessariamente. Pode emitir de duas formas:
 - **Com dinheiro** — pagamento via **Fleyn** (comprarviagem.com.br/fleyn) por **Pix** ou **cartão de crédito**.
 
 ### "Vocês fazem cotação manual?"
-Hoje não fazemos buscas manuais fora do app. O sistema já faz a varredura automática em vários programas. Para roteiros mais personalizados (multidestino, etc.), entra o **Clube de Viagens**.
+Hoje não fazemos buscas manuais fora do app. O cliente faz a busca direto pelo app, e quando o trecho não está disponível, cria um **Alerta**. Para roteiros mais personalizados (multidestino, várias simulações), entra o **Clube de Viagens**.
 
 ### "O sistema é um curso?"
 Não. É um app de monitoramento de passagens promocionais — com conteúdos de apoio, mas o foco é encontrar oportunidades reais.
@@ -120,15 +120,5 @@ Não promete preço fixo nem desconto garantido. Entrega: monitoramento automát
 
 ---
 
-## Mensagem de NOVA COTAÇÃO (cliente pede nova busca)
-
-> Como se trata de uma nova origem ou data, não consigo realizar essa busca manualmente.
->
-> Cada novo trecho exige uma pesquisa completa em todos os programas de fidelidade, e isso é feito automaticamente pelo app.
->
-> O caminho correto é:
-> - acessar o app
-> - buscar o trecho desejado
-> - ou criar um Alerta Inteligente
->
-> Se aparecer uma opção, pode me enviar que sigo com você na emissão 😊
+> Para o passo a passo de **busca, alertas e emissão no app**, consulte `05-tutoriais-app.md`.
+> Para o **fluxo de atendimento** quando o cliente pede nova cotação ou análise, consulte `07-fluxo-emissao-app.md`.

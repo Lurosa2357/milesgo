@@ -1,119 +1,152 @@
-# TUTORIAIS DO APP
+# GUIA DE UTILIZAÇÃO DO GPS
 
-## Tutorial — Ofertas
+> ⭐ Este é o **documento oficial** de como usar o app. Sempre que alguém precisar explicar busca, alertas ou emissão, **a fonte é este arquivo**. Outros arquivos da base não devem duplicar passo a passo desses temas — devem apenas referenciar este aqui.
 
-Cada campo exibido na oferta:
+🔗 **App:** https://aplicativogps.com.br/
 
-### Origem
-Cidade de partida + código IATA do aeroporto. O código IATA é a sigla internacional usada para identificar aeroportos — garante que a busca seja feita no local correto, especialmente em cidades com mais de um aeroporto.
+## Introdução
 
-### Destino
-Cidade de chegada + código IATA. Evita divergências na busca no site da cia ou do programa.
+O GPS foi desenvolvido para ajudar viajantes a encontrar oportunidades de passagens aéreas promocionais, monitorar rotas de interesse e comparar opções de emissão com milhas ou dinheiro.
 
-### Data de Ida e Volta
-Datas disponíveis para a emissão da passagem promocional, separadas por datas de ida, datas de volta e respectivos meses.
-
-> Por se tratar de passagens promocionais especiais, as datas representam **janelas de disponibilidade** identificadas no momento da oferta. A disponibilidade pode variar e se esgotar a qualquer momento.
-
-### Cadastrado em
-Data em que a oferta foi identificada e publicada no app. Quanto mais próxima da data atual, maiores as chances de a oferta ainda estar disponível.
-
-### Classe
-Classe do voo (Econômica, Executiva, Primeira Classe).
-
-### Companhia
-Cia aérea responsável pelo voo.
-
-### Programa de Viagem
-Programa de fidelidade utilizado para emissão. Cada programa possui regras próprias de disponibilidade, valores e resgate.
-
-### Opções de Compra
-Valor da passagem promocional **em milhas**, com valor estimado em reais apenas para comparação. O valor em reais é calculado pelo valor médio do milheiro do programa no momento da publicação — pode variar.
-
-**Importante:**
-- Valor apresentado é **por trecho** (somente ida ou somente volta).
-- Para ida e volta, o total será o dobro do valor exibido.
-- Taxas aeroportuárias **não estão incluídas** e podem ser cobradas separadamente.
-
-### Observação Importante
-As ofertas exibidas representam oportunidades promocionais identificadas, podendo chegar até 93% de desconto, e **não são garantias de disponibilidade**. Inventário é dinâmico.
+Neste guia você aprenderá a:
+- Buscar ofertas disponíveis.
+- Criar alertas personalizados.
+- Utilizar as opções de emissão.
 
 ---
 
-## Como emitir a passagem
+## 1. Como Buscar Ofertas
 
-No app aparecem **2 opções de pagamento** para o cliente:
+A aba **Buscar** permite encontrar promoções disponíveis de forma rápida e organizada.
 
-### Opção 1 — Pagar com Milhas
-Para quem **já possui milhas suficientes** no programa de fidelidade da oferta.
+### Buscar por rota específica
 
-**Como funciona:** ao tocar nesta opção, o cliente é redirecionado **direto para o programa de fidelidade** correspondente (Smiles, Latam Pass, TudoAzul, etc.), onde realiza a busca e a emissão por conta própria com o saldo de milhas que já possui.
+1. Acesse a aba **Buscar**.
+2. No campo **Origem**, informe a cidade ou aeroporto de partida.
+3. No campo **Destino**, informe a cidade ou aeroporto desejado.
+4. Clique em **Buscar**.
+5. O sistema exibirá as promoções encontradas para a rota pesquisada.
 
-**Para facilitar a emissão**, o cliente deve usar exatamente as informações exibidas no app:
-- classe do voo
-- datas de ida e volta
-- aeroportos de origem e destino
+> Caso deseje inverter a rota, utilize o botão de troca localizado entre os campos de origem e destino.
 
-> A disponibilidade e os valores finais são definidos pelo programa de fidelidade no momento da busca.
+### Buscar por destino
 
-### Opção 2 — Pagar com Dinheiro
-Para quem **não possui milhas suficientes** ou prefere pagar em dinheiro.
+Também é possível pesquisar utilizando a barra de busca.
 
-**Como funciona:** ao tocar nesta opção, o cliente é redirecionado para a **Fleyn** (https://www.comprarviagem.com.br/fleyn), onde finaliza a compra com:
-- 💳 **Cartão de crédito** (com possibilidade de parcelamento)
-- ⚡ **Pix**
+- Digite o nome do **país, cidade ou destino** desejado.
+- O sistema filtrará automaticamente os resultados relacionados à pesquisa.
 
-A Fleyn realiza a emissão usando o banco próprio de milhas e o cliente recebe a passagem normalmente.
+### Navegação por regiões
 
-> Passagens estão sujeitas à disponibilidade no momento da finalização da compra.
+Os destinos estão organizados por **continentes e países**.
 
----
-
-## Tutorial — Alertas
-
-Caso não encontre a oferta desejada na aba **Buscar**, cadastre um **Alerta** para que o sistema monitore e identifique a melhor oferta disponível.
-
-Ao criar um alerta, você é notificado sempre que surgir uma passagem promocional compatível com rota e período desejados.
-
-### Campos do alerta
-
-#### Origem
-Cidade e aeroporto de partida. Pode pesquisar pelo nome da cidade ou código IATA.
-
-#### Destino
-Cidade e aeroporto de chegada. Seleção correta garante busca mais precisa.
-
-#### Data de Ida
-Data desejada para o início da viagem (referência para a busca).
-
-#### Data de Volta
-Data desejada para o retorno (opcional, conforme tipo de viagem).
-
-#### Botão "Ida e Volta"
-- **Ativado:** busca passagens de ida e volta.
-- **Desativado:** busca somente ida (campo "Data de Volta" deixa de ser obrigatório).
-
-> O sistema considera automaticamente um intervalo de **10 dias antes e 10 dias depois** da data informada. Ex.: data de ida 15/01 → busca entre 05/01 e 25/01.
-
-### Orientações importantes
-
-**1. Escolha origens e destinos compatíveis**
-- Aeroportos domésticos para viagens nacionais.
-- Aeroportos internacionais para destinos internacionais.
-- Combinações impossíveis não geram resultados.
-- Se a rota não existe na prática, o alerta não será acionado.
-
-**2. Verifique se os aeroportos estão corretos**
-- Algumas cidades têm mais de um aeroporto.
-- Aeroporto errado impede o sistema de encontrar ofertas.
-- Use aeroportos alternativos próximos para aumentar chances.
+1. Localize a região desejada.
+2. Clique sobre o país.
+3. Visualize os destinos disponíveis.
+4. Selecione o destino para consultar as promoções.
 
 ---
 
-## Como confirmar se os voos ainda estão ativos (uso interno)
+## 2. Como Criar um Alerta
 
-1. Acesse o **Admin** e coloque o número da solicitação que está entre parênteses.
-2. Coloca o número no Admin, arrasta a tela para o lado direito até aparecer o link.
-3. Copia o link e cola em outra tela.
-4. Confira as datas que o cliente quer viajar.
-5. Vai no site da cia e confere a disponibilidade.
+Os alertas permitem que o sistema monitore automaticamente uma rota e avise quando encontrar uma oportunidade compatível.
+
+### Criando um alerta
+
+1. Acesse a aba **Alertas**.
+2. Clique em **Criar Alerta**.
+
+### Defina a rota
+
+- Informe a **Origem**.
+- Informe o **Destino**.
+- Utilize o botão de **inversão** caso necessário.
+
+### Escolha os meses da viagem
+
+Selecione um ou mais meses em que pretende viajar.
+
+**Exemplo:**
+- Junho/26
+- Julho/26
+- Agosto/26
+- Setembro/26
+
+> Quanto mais meses selecionados, maiores as chances de encontrar promoções.
+
+### Defina o tempo de permanência
+
+Você pode escolher:
+- **3 dias**
+- **5 dias**
+- **7 dias**
+
+Ou clicar em **Personalizar** para definir uma quantidade diferente de dias. Utilize os botões de **adicionar (+)** e **remover (–)** para ajustar a duração da viagem.
+
+### Finalize o alerta
+
+1. Revise as informações.
+2. Clique em **Criar Alerta**.
+
+Pronto. O GPS iniciará o monitoramento automático da rota.
+
+### Acompanhando seus alertas
+
+Na aba **Alertas** você poderá visualizar:
+
+- **Procurando** — o sistema continua monitorando a rota e ainda não encontrou uma promoção compatível.
+- **Encontrado** — uma oportunidade promocional foi localizada e está disponível para consulta.
+
+> Quando isso acontecer, o usuário poderá visualizar a oferta diretamente pelo sistema e também receberá uma notificação por **e-mail**.
+
+---
+
+## 3. Opções de Emissão
+
+Ao clicar em uma promoção, o sistema exibirá uma tela com todos os detalhes da oferta.
+
+Nessa tela você encontrará:
+- Origem e destino.
+- Mês de ida e volta.
+- Companhia aérea.
+- Programa de fidelidade utilizado.
+- Classe da passagem.
+- Quantidade de milhas necessária.
+- Valor estimado da passagem em dinheiro.
+- Taxas de embarque.
+- Quantidade de passageiros.
+
+### 💵 Emitir com Dinheiro (via Fleyn)
+
+Ao clicar em **Emitir com Dinheiro via Fleyn**, você será direcionado para a plataforma de checkout.
+
+Nessa etapa será possível:
+- Conferir os detalhes da reserva.
+- Informar os dados dos passageiros.
+- Escolher a forma de pagamento.
+- Finalizar a compra da passagem com **cartão de crédito parcelado** ou **Pix**.
+
+### 🪙 Emitir com Milhas
+
+Ao clicar em **Emitir com Milhas**, você será redirecionado para o **site oficial da companhia aérea** ou do **programa de fidelidade** responsável pela oferta.
+
+Lá será possível:
+- Verificar a disponibilidade atual.
+- Confirmar a quantidade de milhas.
+- Realizar a emissão diretamente no programa.
+- Finalizar a reserva utilizando suas milhas.
+
+---
+
+## ⚠️ Importante
+
+As promoções exibidas pelo GPS dependem da **disponibilidade disponibilizada pelas companhias aéreas e programas de fidelidade**.
+
+Por esse motivo:
+- Valores podem sofrer **alterações sem aviso prévio**.
+- A quantidade de milhas pode variar ao longo do dia.
+- Promoções podem se encerrar rapidamente.
+
+> Recomenda-se realizar a emissão **assim que encontrar uma oportunidade que atenda às suas necessidades**.
+
+O GPS monitora constantemente milhares de possibilidades para ajudar você a encontrar as melhores oportunidades de viagem.
