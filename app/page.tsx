@@ -18,6 +18,7 @@ interface ChatMessage {
   role: "user" | "assistant";
   content: string;
   attachments?: ImageAttachment[];
+  fallbackUsed?: boolean;
 }
 
 const ALLOWED_MIME = ["image/png", "image/jpeg", "image/webp", "image/gif"];
@@ -173,6 +174,7 @@ export default function Home() {
       const assistantMsg: ChatMessage = {
         role: "assistant",
         content: data.reply || "(resposta vazia)",
+        fallbackUsed: data.fallbackUsed,
       };
 
       setMessagesByTab((prev) => ({
@@ -312,6 +314,11 @@ export default function Home() {
                   </div>
                 )}
                 {m.content && <div>{m.content}</div>}
+                {m.role === "assistant" && m.fallbackUsed && (
+                  <div className="mt-2 pt-2 border-t border-slate-100 text-[10px] text-slate-400">
+                    ⚡ resposta gerada pelo modelo de fallback (Groq)
+                  </div>
+                )}
               </div>
             </div>
           ))}
